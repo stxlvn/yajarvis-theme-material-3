@@ -1,0 +1,52 @@
+{
+  "id": "material-3-dark",
+  "name": "Material 3, тёмная",
+  "author": "stxlvn",
+  "scheme": "dark",
+  "vars": {
+    "--bg0": "#141218",
+    "--bg": "#1d1b20",
+    "--card": "#211f26",
+    "--side-bg": "#141218",
+    "--chat-bg": "#211f26",
+    "--soft": "#211f26",
+    "--raise": "#2b2930",
+    "--raise2": "#36343b",
+    "--fg": "#e6e0e9",
+    "--fg2": "#cac4d0",
+    "--fg3": "#cac4d0",
+    "--ink2": "#e6e0e9",
+    "--line": "#49454f",
+    "--line2": "#49454f",
+    "--line3": "#938f99",
+    "--soft-line": "#49454f",
+    "--acc": "#d0bcff",
+    "--on-acc": "#381e72",
+    "--acc-ink": "#d0bcff",
+    "--acc-soft": "#4a4458",
+    "--ok": "#82d995",
+    "--ok-soft": "#015224",
+    "--warn": "#f7bc5e",
+    "--bad": "#f2b8b5",
+    "--bad-soft": "#8c1d18",
+    "--bg-glow": "rgb(0 0 0 / 0)",
+    "--radius": "12px"
+  },
+  "backdrop_blur": 0,
+  "bg_opacity": 0.28,
+  "font": "Roboto",
+  "screenshots": [
+    "https://raw.githubusercontent.com/stxlvn/yajarvis-theme-material-3/main/screenshots/dark-home.png",
+    "https://raw.githubusercontent.com/stxlvn/yajarvis-theme-material-3/main/screenshots/dark-player.png",
+    "https://raw.githubusercontent.com/stxlvn/yajarvis-theme-material-3/main/screenshots/dark-settings.png",
+    "https://raw.githubusercontent.com/stxlvn/yajarvis-theme-material-3/main/screenshots/dark-voices.png",
+    "https://raw.githubusercontent.com/stxlvn/yajarvis-theme-material-3/main/screenshots/dark-phone.png"
+  ],
+  "style": {
+    "controls_radius": 20,
+    "border": 0,
+    "shadow": "none",
+    "buttons": "flat",
+    "background": "plain"
+  }
+}

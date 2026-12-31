@@ -1,0 +1,153 @@
+/* ---------- ползунки: XS из спецификации, зазор 6dp у ручки, точка в конце ---------- */
+.jelly{--t:16px;--h:44px;--on-track:var(--md-primary);--off-track:var(--md-secondary-container);--dot:var(--md-on-secondary-container);height:44px}
+.jelly .j-track{top:calc(50% - var(--t) / 2);height:var(--t);display:flex;border-radius:0;background:none;overflow:hidden}
+.jelly .j-fill{position:relative;inset:auto;flex:none;height:100%;padding-right:8px;border-radius:8px 10px 10px 8px / 8px 2px 2px 8px;background:var(--on-track) content-box;background-clip:content-box;opacity:1}
+.jelly .j-track::after{content:"";flex:1;margin-left:8px;border-radius:2px 8px 8px 2px;background:radial-gradient(circle at calc(100% - 8px) 50%,var(--dot) 2px,transparent 2.5px),var(--off-track)}
+.jelly .j-goo{top:calc(50% - 80px);filter:none;opacity:1;clip-path:none;transition:none}
+.jelly :is(.j-drop,.j-label){display:none}
+.jelly .j-thumb{width:4px;height:var(--h);margin:calc(11px - var(--h) / 2) 0 0 9px;border-radius:2px;background:var(--on-track);box-shadow:none}
+.jelly:active .j-thumb{width:2px;margin-left:10px}
+.jelly:focus-visible{outline:3px solid var(--md-secondary);outline-offset:0;border-radius:12px}
+
+/* Полоса трека: волна, пока играет, и ровная линия на паузе. */
+:is(.np .progress,#plh [class*="_seek_"]) .jelly{--t:10px;--h:20px;height:32px}
+:is(.np .progress,#plh [class*="_seek_"]) .j-track{align-items:center;background:none}
+:is(.np .progress,#plh [class*="_seek_"]) .j-track::after{height:4px;margin-left:6px;border-radius:2px;background:radial-gradient(circle at calc(100% - 2px) 50%,var(--on-track) 2px,transparent 2.5px),var(--off-track)}
+:is(.np .progress,#plh [class*="_seek_"]) .j-fill{height:4px;padding-right:6px;border-radius:2px;background:var(--on-track) content-box}
+:is(.np[data-state=playing] .progress,#plh[data-state=playing] [class*="_seek_"]) .j-fill{height:10px;border-radius:0;-webkit-mask:var(--md-wave) 0 50% / 40px 10px repeat-x;mask:var(--md-wave) 0 50% / 40px 10px repeat-x;animation:md-wave 2s linear infinite}
+@keyframes md-wave{to{-webkit-mask-position:40px 50%;mask-position:40px 50%}}
+
+/* ---------- кнопки плеера ---------- */
+.cbtn{border-radius:28px;color:var(--md-on-surface-variant);transition:background-color .2s var(--md-ease),border-radius .2s var(--md-ease)}
+.cbtn:hover{background:color-mix(in srgb,var(--md-on-surface-variant) 8%,transparent);color:var(--md-on-surface-variant)}
+.cbtn:active{transform:none;border-radius:12px}
+.cbtn:disabled{opacity:.38}
+.cbtn .ic{width:24px;height:24px}
+.cbtn.on{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+.cbtn.liked{color:var(--md-primary)}
+.cbtn.big{background:var(--md-primary);color:var(--md-on-primary);box-shadow:none;filter:none}
+.cbtn.big:hover{background:color-mix(in srgb,var(--md-on-primary) 8%,var(--md-primary));color:var(--md-on-primary);filter:none}
+
+/* Ряд управления: боковые 40, соседние 48×56, главная 72×56. Играет — главная квадратнее, на паузе круглая. */
+:is(.music-panel .np:not([data-state=idle],[data-state=loading]) .controls,#plh [class*="_controls_"]){display:flex;align-items:center;justify-content:center;gap:8px;width:auto;margin:0;padding:0}
+/* Без «повтора» справа пусто: держим главную кнопку по центру. */
+#plh:not([data-state=idle],[data-state=loading]) [class*="_controls_"]:not(:has(#pl-repeat))::after{content:"";width:40px}
+:is(.music-panel .np .controls,#plh [class*="_controls_"]) .cbtn{flex:none;width:40px;height:40px;margin:0;border-radius:20px;background:none;color:var(--md-on-surface-variant)}
+:is(.music-panel .np .controls,#plh [class*="_controls_"]) .cbtn .ic{width:24px;height:24px}
+:is(.music-panel .np .controls,#plh [class*="_controls_"]) .cbtn:hover{background:color-mix(in srgb,var(--md-on-surface-variant) 8%,transparent)}
+:is(#np-prev,#np-next,#pl-prev,#pl-next):not(#m){width:48px;height:56px;border-radius:28px;background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+:is(#np-prev,#np-next,#pl-prev,#pl-next):not(#m):hover{background:color-mix(in srgb,var(--md-on-secondary-container) 8%,var(--md-secondary-container))}
+:is(#np-toggle,#pl-toggle):not(#m){width:72px;height:56px;margin:0;border-radius:28px;background:var(--md-primary);color:var(--md-on-primary);box-shadow:none;opacity:1}
+:is(#np-toggle,#pl-toggle):not(#m):hover{background:color-mix(in srgb,var(--md-on-primary) 8%,var(--md-primary))}
+:is(#np-toggle,#pl-toggle):not(#m) .ic{width:28px;height:28px}
+:is(#np[data-state=playing] #np-toggle,#plh[data-state=playing] #pl-toggle):not(#m){border-radius:16px}
+:is(#np-prev,#np-next,#pl-prev,#pl-next,#np-toggle,#pl-toggle):not(#m):active{border-radius:12px}
+
+/* ---------- плеер на главной ---------- */
+.music-panel .np .cover{border:0;border-radius:12px;background:var(--md-surface-container-highest);box-shadow:none}
+.music-panel .np .cover .ic{color:var(--md-on-surface-variant)}
+.np[data-state=paused] .cover{transform:none}
+/* Размытый фон из обложки убираем: в M3 карточка ровная. Остаётся он только в виде «обложка во весь плеер». */
+.np:not([data-cover=full]) .artwork,#plh .artwork{display:none}
+.music-panel .np:not([data-cover=full]){--fg:var(--md-on-surface);--fg2:var(--md-on-surface-variant);--fg3:var(--md-on-surface-variant);--ink2:var(--md-on-surface);--raise2:var(--md-surface-container-highest);--soft-line:var(--md-outline-variant);--acc-ink:var(--md-primary);color:var(--md-on-surface)}
+.music-panel .np:not([data-cover=full]) :is(.np-artist,.progress,.meter,.open-player){color:var(--md-on-surface-variant)}
+.dashboard .music-panel .np{padding:16px;gap:12px}
+.dashboard:not(.custom-grid) .music-panel .mu-top{gap:0 16px;margin:0}
+.dashboard:not(.custom-grid) .music-panel .cover{width:56px}
+.dashboard:not(.custom-grid) .music-panel .np .np-title{font-size:16px;line-height:24px;letter-spacing:.15px}
+.dashboard:not(.custom-grid) .music-panel .np .np-artist{margin:0;font-size:14px;line-height:20px;letter-spacing:.25px}
+.music-panel .np .np-title{letter-spacing:0}
+.music-panel .open-player{gap:4px;height:40px}
+.music-panel .open-player > .ic{width:24px;height:24px}
+.music-panel .np :is(.np-eq,.np-eq i){background:none}
+.music-panel .np .np-eq i{width:3px;border-radius:2px;background:var(--md-primary)}
+.music-panel .np .progress{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;margin:0;font:400 12px/16px var(--sans);letter-spacing:.4px}
+.music-panel .np .progress :is(#np-cur,#np-dur){min-width:32px;font-variation-settings:"wght" 500}
+.music-panel .np .progress #np-dur:empty{display:none}
+/* Громкость: значок динамика вместо «0%», своя дорожка тоньше основной. */
+.music-panel .np .inline-volume .meter{grid-template-columns:32px minmax(0,1fr) auto;gap:12px}
+.music-panel .np .inline-volume .meter > span{width:24px;height:24px;overflow:hidden;font-size:0;background:var(--md-on-surface-variant);-webkit-mask:var(--md-volume) center / 24px no-repeat;mask:var(--md-volume) center / 24px no-repeat}
+.music-panel .np .inline-volume output{min-width:32px;font-size:12px;letter-spacing:.4px;font-variation-settings:"wght" 500}
+.music-panel #np-vol .jelly,#plh [class*="_volume_"] .jelly{--t:12px;--h:28px;height:36px}
+:is(.music-panel #np-vol,#plh [class*="_volume_"]) .j-fill{border-radius:6px 10px 10px 6px / 6px 2px 2px 6px}
+:is(.music-panel #np-vol,#plh [class*="_volume_"]) .j-track::after{border-radius:2px 6px 6px 2px}
+/* Обложка во весь плеер: всё белое поверх фото. */
+.np[data-cover=full]:has(img.ok) .jelly{--on-track:#fff;--off-track:rgb(255 255 255 / .35);--dot:#fff}
+.np[data-cover=full]:has(img.ok) .inline-volume .meter > span{background:#fff}
+.np[data-cover=full]:has(img.ok) .np-eq i{background:#fff}
+.np[data-cover=full]:has(img.ok) .controls .cbtn:not(.big,#np-prev,#np-next){color:#fff}
+/* Строка поиска, когда ничего не играет. */
+.music-panel .np .np-form{gap:8px;margin:0}
+.music-panel .np .np-form input{height:48px;border-radius:24px;padding:0 20px}
+.music-panel .np .np-form .cbtn.big{width:48px;height:48px;border-radius:24px}
+.np-quick-play{height:40px;border:0;border-radius:20px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);font-size:14px}
+.np-quick-play:hover{border:0;background:color-mix(in srgb,var(--md-on-secondary-container) 8%,var(--md-secondary-container))}
+.np-quick-open{border:1px solid var(--md-outline-variant);border-radius:20px;background:none;color:var(--md-on-surface-variant);font-size:14px}
+.np-quick-open:hover{background:color-mix(in srgb,var(--md-on-surface-variant) 8%,transparent);color:var(--md-on-surface-variant)}
+@container (max-width:310px) {
+  .music-panel .np .controls{gap:4px}
+  .music-panel .np .controls .cbtn{width:36px;height:36px}
+  :is(#np-prev,#np-next):not(#m){width:44px;height:48px}
+  #np-toggle:not(#m){width:60px;height:48px}
+}
+@media (min-width:861px) and (max-height:800px) {
+  .dashboard .music-panel .np{padding:12px 16px;gap:6px}
+  :is(#np-prev,#np-next):not(#m){width:40px;height:40px}
+  #np-toggle:not(#m){width:56px;height:40px}
+  .music-panel :is(.progress,#np-vol) .jelly{height:28px}
+}
+
+/* Низкий виджет: кнопки размера S, иначе громкость не помещается. */
+@container hw (min-height:150px) and (max-height:235px) {
+  .music-panel .np:not(#m){padding:12px 16px!important;gap:4px!important}
+  .music-panel .np .cover:not(#m){width:44px!important;height:44px}
+  .music-panel .np .controls .cbtn:not(#m){width:40px;height:40px!important}
+  .music-panel .np #np-toggle:not(#m){width:56px}
+  .music-panel .np :is(.progress,#np-vol) .jelly:not(#m){height:28px}
+  .music-panel .np .np-title:not(#m){font-size:16px!important;line-height:22px}
+  .music-panel .np .np-artist:not(#m){font-size:14px!important;line-height:18px}
+}
+
+/* ---------- страница «Плеер» ---------- */
+#plh{border:0;border-radius:12px;background:var(--md-surface-container);box-shadow:none;color:var(--md-on-surface)}
+#plh [class*="_cover_"]{border:0;border-radius:12px;background:var(--md-surface-container-highest);box-shadow:none}
+#plh [class*="_cover_"] .ic{color:var(--md-on-surface-variant)}
+#plh [class*="_kicker_"]{font-size:12px;line-height:16px;letter-spacing:.5px;text-transform:none;color:var(--md-on-surface-variant)}
+#plh [class*="_title_"]{font-size:22px;line-height:28px;letter-spacing:0;font-variation-settings:"wght" 400;color:var(--md-on-surface)}
+#plh [class*="_artist_"]{font-size:14px;line-height:20px;letter-spacing:.25px;color:var(--md-on-surface-variant)}
+#plh [class*="_seek_"]{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;margin:0;color:var(--md-on-surface-variant);font:400 12px/16px var(--sans);letter-spacing:.4px}
+#plh [class*="_seek_"] > :is(:first-child,:last-child){min-width:32px;font-variation-settings:"wght" 500}
+#plh [class*="_volume_"]{grid-template-columns:32px minmax(0,1fr) auto;gap:12px;color:var(--md-on-surface-variant)}
+#plh [class*="_volume_"] .ic{width:24px;height:24px}
+#plh [class*="_volume_"] .vol-big{min-width:32px;color:var(--md-on-surface-variant);font-size:12px;letter-spacing:.4px;font-variation-settings:"wght" 500}
+#plh [class*="_actions_"]{gap:8px}
+#plh [class*="_actions_"] .cbtn{width:40px;height:40px;border:0;border-radius:20px;background:none;color:var(--md-on-surface-variant)}
+#plh [class*="_actions_"] .cbtn:hover{background:color-mix(in srgb,var(--md-on-surface-variant) 8%,transparent)}
+#plh [class*="_actions_"] .cbtn .ic{width:24px;height:24px}
+#plh [class*="_actions_"] .cbtn:is(.liked,.on){background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
+@media (min-width:861px) {
+  #plh{padding:16px 24px;gap:8px 32px}
+  #plh:not([data-state=idle],[data-state=loading]) [class*="_top_"]{grid-template-columns:80px minmax(0,1fr);gap:16px}
+}
+@media (min-width:861px) and (max-width:1300px) {
+  #plh{column-gap:20px}
+  #plh:not([data-state=idle],[data-state=loading]) [class*="_top_"]{grid-template-columns:64px minmax(0,1fr);gap:12px}
+}
+@media (max-width:860px) {
+  #plh{padding:16px;gap:16px}
+  #plh [class*="_top_"]{grid-template-columns:64px minmax(0,1fr);gap:16px}
+  #plh:not([data-state=idle],[data-state=loading]) [class*="_bottom_"]{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  #plh:not([data-state=idle],[data-state=loading]) [class*="_bar_"]{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  #plh [class*="_controls_"]{order:0}
+  #plh:is([data-state=idle],[data-state=loading]) [class*="_bottom_"]{display:flex;align-items:center;gap:16px}
+  #plh:is([data-state=idle],[data-state=loading]) [class*="_volume_"]{flex:1;order:0;padding:0}
+  #plh:is([data-state=idle],[data-state=loading]) [class*="_controls_"]{order:1}
+  #plh:not([data-state=idle],[data-state=loading]) [class*="_volume_"]{order:1;padding:0}
+  #plh [class*="_actions_"]{order:2;margin:0;gap:8px}
+  #plh [class*="_actions_"] .cbtn{width:auto;height:32px;padding:0 12px 0 8px;gap:8px;border:1px solid var(--md-outline-variant);border-radius:8px;font:500 14px/20px var(--sans);letter-spacing:.1px}
+  #plh [class*="_actions_"] .cbtn .ic{width:18px;height:18px}
+  #plh [class*="_actions_"] .cbtn:is(.liked,.on){border-color:transparent}
+}
+@media (min-width:861px) and (max-width:1079px) {
+  #plh:not([data-state=idle],[data-state=loading]) [class*="_volume_"]{width:220px}
+}

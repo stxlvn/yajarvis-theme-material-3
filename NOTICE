@@ -1,0 +1,11 @@
+Material 3 для панели YaJarvis
+Copyright 2026 stxlvn
+
+This product includes material developed by Google LLC, licensed under the Apache License, Version 2.0:
+
+- Material Symbols Rounded (https://github.com/google/material-design-icons).
+  Changes: outline and filled drawings of a symbol are combined in one SVG; only the icons used by the panel are included.
+- Design token values from Material Web (https://github.com/material-components/material-web).
+  Changes: colour, shape, type and size values are rewritten as CSS for the YaJarvis panel.
+
+This project is independent and is not affiliated with or endorsed by Google or Yandex.
