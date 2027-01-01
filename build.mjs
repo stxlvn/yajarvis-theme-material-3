@@ -39,8 +39,8 @@ for(const scheme of ["dark","light"]){const c=pal[scheme],title=scheme==="dark"?
   const tight=x=>Object.entries(HOV).reduce((t,[k,v])=>t.replaceAll(v,`var(--${k})`),x).replace("--HOV:0",Object.entries(HOV).map(([k,v])=>`--${k}:${v}`).join(";"));
   const roleName={primary:"pri",secondary:"sec",tertiary:"ter",surface:"srf"};
   const short=x=>tight(x).replace(/--md-([a-z-]*?)container/g,"--md-$1c").replaceAll("--md-on-surface-variant","--md-on-sv").replaceAll("--md-outline-variant","--md-line")
-    .replace(/--md-(on-|inverse-on-|inverse-)?(primary|secondary|tertiary|surface)/g,(m,a="",b)=>"--md-"+a+roleName[b]).replaceAll("-c-highest","-c4").replaceAll("-c-high","-c3").replaceAll("--md-","--m-")
-    .replace(/font-variation-settings:"wght" (\d+)/g,"--w:$1").replace("--WGHT:0",'font-weight:var(--w);font-variation-settings:"wght" var(--w)').replace(/\[class\*="([\w-]+)"\]/g,"[class*=$1]").replaceAll("transparent","#0000");
+    .replace(/--md-(on-|inverse-on-|inverse-)?(primary|secondary|tertiary|surface)/g,(m,a="",b)=>"--md-"+a+roleName[b]).replaceAll("-c-highest","-c4").replaceAll("-c-high","-c3").replace(/--md-([a-z0-9-]+)/g,(m,a)=>"--m"+a.replaceAll("-",""))
+    .replace(/font-variation-settings:"wght" (\d+)/g,"--w:$1").replaceAll("letter-spacing:","--l:").replace("--WGHT:0",'font-weight:var(--w);font-variation-settings:"wght" var(--w);letter-spacing:var(--l,normal)').replace(/\[class\*="([\w-]+)"\]/g,"[class*=$1]").replaceAll("transparent","#0000");
   const head=`/* ${title}. Собрано из src/: github.com/stxlvn/yajarvis-theme-material-3. Цвета: pri, sec, ter, srf — primary, secondary, tertiary, surface; c — container. Токены material-web и значки Material Symbols: Google, Apache 2.0. */\n`;
   const theme={id,name:title,author:"stxlvn",scheme,vars,backdrop_blur:0,bg_opacity:0.28,font:"Roboto",screenshots:SHOTS(scheme),style:{controls_radius:20,border:0,shadow:"none",buttons:"flat",background:"plain"}};
   const full=head+short(body); if(Buffer.byteLength(full)>65536) throw new Error("CSS больше 64 КБ: "+Buffer.byteLength(full)); if(full.includes("\\")) throw new Error("В CSS есть обратная черта");
