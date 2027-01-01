@@ -216,9 +216,11 @@ html:not(#m#m){--hs:color-mix(in srgb,var(--monsrf) 8%,#0000);--hv:color-mix(in 
 :not(#m#m) #view.settings-list .sec-h{padding-inline:16px}
 :not(#m#m) #view.settings-list .sec{gap:8px}
 :not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)){display:flex;gap:2px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
-:not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)) > :not(.hidden,[hidden],dialog,.err:empty,ul){margin:0;padding:12px 16px;border:0;border-radius:4px;background:var(--mtile);min-height:56px;align-content:center}
-:not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)) > :nth-child(1 of :not(.hidden,[hidden],dialog,.err:empty)){border-start-start-radius:16px;border-start-end-radius:16px}
-:not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)) > :nth-last-child(1 of :not(.hidden,[hidden],dialog,.err:empty)){border-end-start-radius:16px;border-end-end-radius:16px}
+:not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)) > :not(.hidden,[hidden],dialog,.err:empty,audio,ul,.btn){margin:0;padding:12px 16px;border:0;border-radius:4px;background:var(--mtile);min-height:56px;align-content:center}
+:not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)) > ol:not(.err:empty){padding-left:40px}
+:not(#m#m) #view.settings-list .sec > .sec-b > .btn{justify-self:start;margin:4px 0}
+:not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)) > :nth-child(1 of :not(.hidden,[hidden],dialog,.err:empty,audio,.btn)){border-start-start-radius:16px;border-start-end-radius:16px}
+:not(#m#m) #view.settings-list .sec > .sec-b:not(:has(.sec)) > :nth-last-child(1 of :not(.hidden,[hidden],dialog,.err:empty,audio,.btn)){border-end-start-radius:16px;border-end-end-radius:16px}
 :not(#m#m) #view.settings-list .sec-b > .f > :is(label,.lbl):first-child,:not(#m#m) #view.settings-list .sec-b > .sw,:not(#m#m) #view .vgroup .gh{margin:0;font-size:16px;font-weight:400;line-height:24px;--l:.5px;color:var(--monsrf)}
 :not(#m#m) #view.settings-list .sec-b > .f > :is(small,.muted,.note,.err){font-size:14px;line-height:20px;--l:.25px}
 :not(#m#m) #view.settings-list .f .val{font-size:14px;color:var(--monsv)}
@@ -506,6 +508,7 @@ html:not(#m#m){--hs:color-mix(in srgb,var(--monsrf) 8%,#0000);--hv:color-mix(in 
 @media (max-width:365px){:not(#m#m) .app .view h1{font-size:22px;line-height:28px}
 :not(#m#m) .device-status{min-height:36px;padding:0 10px;gap:6px;font-size:12px;--l:0}
 :not(#m#m) .phone-dock a{font-size:clamp(9.5px,2.9vw,11px)}}
+:not(#m#m) #view :is([class*=_head_]:has(> [class*=_guess_]),[class*=_metaRow_]){height:auto;flex-wrap:wrap;overflow:visible}
 :not(#m#m) .jelly{--t:16px;--h:44px;--on-track:var(--mpri);--off-track:var(--msecc);--dot:var(--monsecc);height:44px}
 :not(#m#m) .jelly .j-track{top:calc(50% - var(--t) / 2);height:var(--t);display:flex;border-radius:0;background:none;overflow:hidden}
 :not(#m#m) .jelly .j-fill{position:relative;inset:auto;flex:none;height:100%;padding-right:8px;border-radius:8px 10px 10px 8px / 8px 2px 2px 8px;background:var(--on-track) content-box;background-clip:content-box;opacity:1}
